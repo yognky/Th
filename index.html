@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEMPLATE BASE WAR COC BY YONGKY</title>
+  <style>
+    /* Background Gradient Neon */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1a1a2e, #0f0f1e);
+      color: white;
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* LOADING SCREEN */
+    #loader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #0f0f1e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 9999;
+    }
+
+    .loader-text {
+      color: #ff006e;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #ff006e, 0 0 20px #ff006e;
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      0%,100% {opacity: 1;}
+      50% {opacity: 0.5;}
+    }
+
+    .neon-loader {
+      width: 70px;
+      height: 70px;
+      border: 6px solid rgba(255,255,255,0.2);
+      border-top: 6px solid #00f7ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite, glow 1.5s infinite alternate;
+    }
+
+    @keyframes spin {
+      0% {transform: rotate(0);}
+      100% {transform: rotate(360deg);}
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #00f7ff; }
+      to { box-shadow: 0 0 25px #00f7ff, 0 0 50px #00f7ff; }
+    }
+
+    /* CONTENT */
+    #content {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: #ffd700;
+      margin-bottom: 40px;
+      text-shadow: 0 0 10px #ffd700, 0 0 20px #ff8800;
+    }
+
+    .button-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 25px;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    a, button {
+      padding: 18px;
+      font-size: 16px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      color: white;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(12px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Neon Glow Effect */
+    a::before, button::before {
+      content: "";
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(from 0deg, #ff006e, #00f7ff, #ffd700, #ff006e);
+      animation: rotate 4s linear infinite;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    a span, button span {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes rotate {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Tombol aktif */
+    .btn-active {
+      box-shadow: 0 0 15px #00f7ff, inset 0 0 15px rgba(0,247,255,0.5);
+    }
+    .btn-active:hover {
+      transform: scale(1.1);
+    }
+
+    /* Tombol Coming Soon */
+    .btn-soon {
+      box-shadow: 0 0 10px #444;
+      color: #aaa;
+      cursor: not-allowed;
+    }
+
+    /* Fade In */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING -->
+  <div id="loader">
+    <div class="neon-loader"></div>
+    <div class="loader-text">Loading Base War COC...</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="content">
+    <h1>⚔️ TEMPLATE BASE WAR COC BY YONGKY ⚔️</h1>
+
+    <div class="button-container">
+      <!-- Button 1 -->
+      <a href="https://link.clashofclans.com/id?action=OpenLayout&id=TH6%3AWB%3AAAAAPwAAAAI0C7HqtGA_qABemSvO9L4s" target="_blank" class="btn-active">
+        <span>Template Base 1</span>
+      </a>
+
+      <!-- Button 2 - 7 (Coming Soon) -->
+      <button class="btn-soon"><span>Coming Soon</span></button>
+      <button class="btn-soon"><span>Coming Soon</span></button>
+      <button class="btn-soon"><span>Coming Soon</span></button>
+      <button class="btn-soon"><span>Coming Soon</span></button>
+      <button class="btn-soon"><span>Coming Soon</span></button>
+      <button class="btn-soon"><span>Coming Soon</span></button>
+    </div>
+  </div>
+
+  <script>
+    // Loader hilang setelah 2,5 detik
+    window.onload = function() {
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        document.body.style.overflow = "auto";
+      }, 2500);
+    };
+  </script>
+
+</body>
+  </html>
